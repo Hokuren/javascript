@@ -1,4 +1,4 @@
-console.log('Helo Word');
+//console.log('Helo Word');
 function getComputerChoice() {
     let numero = Math.random();
     let choise = 'rock'
@@ -40,18 +40,20 @@ function playRound(humanChoice,computerChoice) {
         return "humanwin";
     }
 }
-
-function playGame(rounds){
-    let count = 0;
-    let humanScore = 0;
-    let computerScore = 0;
-    let empate = 0;
+let count = 0;
+let humanScore = 0;
+let computerScore = 0;
+let empate = 0;
+function playGame(playerSelect){
+  
     //play until reached number of rounds
-    while (count < rounds){
-        const player = getHumanChoice();
+   //while (count < rounds){
+        const player = playerSelect.toLowerCase();
+        //= getHumanChoice();
+        console.log('Selecionastes : ',player);
         const computer = getComputerChoice();
         let winner = playRound(player, computer);
-
+        console.log('Variable winner ', winner);    
         if (winner == "humanwin"){
             humanScore++;
         }
@@ -64,7 +66,7 @@ function playGame(rounds){
         console.log(`Computer score: ${computerScore}`);
         if (empate > 0 ) console.log('Same choiced  '.concat(empate));
         count++;
-    }
+    // }
 
     if (humanScore > computerScore){
         console.log("Human win! Congrats!");
@@ -75,8 +77,38 @@ function playGame(rounds){
     else {
         console.log("Computer wins! Better luck next time.");
     }
-    
+    const result = document.querySelector('#results');
+    paragraph = document.createElement('p');
+    paragraph.textContent = 'your choise ' + player.toUpperCase() + ' yomputer Choise ' + computer.toUpperCase();;
+    console.log('Soy la frase ',paragraph.textContent);
+    result.appendChild(paragraph);
+    let mScoreHuman = document.getElementById('human');
+    let mScoreComp = document.getElementById('comp');
+    mScoreHuman.textContent = 'HUMANO ' + humanScore;
+    mScoreComp.textContent = 'MAQUINA ' + computerScore;
+    const win = document.getElementById('winner');
+    if (humanScore >= 5 ) {
+       win.textContent = 'HUMANO CAMPEON';
+       humanScore = 0;
+       computerScore = 0;
+       empate = 0;
+    } else if (computerScore >= 5 ){
+        win.textContent = 'MAQUINA CAMPEON';
+        humanScore = 0;
+       computerScore = 0;
+       empate = 0;
+    }
 }
 
-const numRounds = 5;
-playGame(numRounds);
+//const numRounds = 5;
+//playGame(numRounds);
+//playGame();
+
+const botones = document.querySelectorAll('.boton-jugada');
+botones.forEach((boton)=>{
+    boton.addEventListener('click',(e)=>{
+        e.preventDefault();
+        const selection = boton.textContent;
+        playGame(selection);
+    });
+});
